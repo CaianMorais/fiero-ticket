@@ -17,9 +17,11 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
+    protected $connection = 'ad_users';
+    protected $table = 'users';
     protected $fillable = [
         'name',
-        'email',
+        'username',
         'password',
     ];
 

@@ -90,6 +90,17 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
         ],
+        
+        'ad_users' => [
+            'driver' => 'mysql',
+            'host' => env('DB_SECOND_HOST', 'servidor_banco_ad'),
+            'port' => env('DB_SECOND_PORT', '1433'),
+            'database' => env('DB_SECOND_DATABASE', 'banco_usuarios_ad'),
+            'username' => env('DB_SECOND_USERNAME', 'usuario_ad'),
+            'password' => env('DB_SECOND_PASSWORD', 'senha_ad'),
+            'charset' => 'utf8',
+            'prefix' => '',
+        ]
 
     ],
 

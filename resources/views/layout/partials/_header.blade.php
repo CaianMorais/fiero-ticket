@@ -28,18 +28,18 @@
                         </form>
                     </div>
                 </li>
-                <li class="pc-h-item d-none d-md-inline-flex">
+                {{--<li class="pc-h-item d-none d-md-inline-flex">
                     <form class="header-search">
                         <i data-feather="search" class="icon-search"></i>
                         <input type="search" class="form-control" placeholder="Search here. . .">
                     </form>
-                </li>
+                </li>--}}
             </ul>
         </div>
         <!-- [Mobile Media Block end] -->
         <div class="ms-auto">
             <ul class="list-unstyled">
-                <li class="dropdown pc-h-item">
+                {{--<li class="dropdown pc-h-item">
                     <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#"
                         role="button" aria-haspopup="false" aria-expanded="false">
                         <i class="ti ti-mail"></i>
@@ -113,29 +113,33 @@
                             <a href="#!" class="link-primary">View all</a>
                         </div>
                     </div>
-                </li>
+                </li>--}}
                 <li class="dropdown pc-h-item header-user-profile">
                     <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#"
                         role="button" aria-haspopup="false" data-bs-auto-close="outside" aria-expanded="false">
-                        <img src="{{ asset('images/user/avatar-2.jpg') }}" alt="user-image" class="user-avtar">
-                        <span>Stebin Ben</span>
+                        <img src="{{ asset('images/user/avatar.svg') }}" alt="user-image" class="user-avtar">
+                        <span>{{ Auth::user()->username }}</span>
                     </a>
                     <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
                         <div class="dropdown-header">
                             <div class="d-flex mb-1">
                                 <div class="flex-shrink-0">
-                                    <img src="{{ asset('images/user/avatar-2.jpg') }}" alt="user-image"
+                                    <img src="{{ asset('images/user/avatar.svg') }}" alt="user-image"
                                         class="user-avtar wid-35">
                                 </div>
                                 <div class="flex-grow-1 ms-3">
-                                    <h6 class="mb-1">Stebin Ben</h6>
-                                    <span>UI/UX Designer</span>
+                                    <h6 class="mb-1">{{ Auth::user()->username }}</h6>
+                                    <span>Você está logado</span>
                                 </div>
-                                <a href="#!" class="pc-head-link bg-transparent"><i
-                                        class="ti ti-power text-danger"></i></a>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                                    @csrf
+                                </form>
+                                <a href="#!" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="pc-head-link bg-transparent"><i
+                                        class="ti ti-power text-danger"></i>
+                                </a>
                             </div>
                         </div>
-                        <ul class="nav drp-tabs nav-fill nav-tabs" id="mydrpTab" role="tablist">
+                        {{-- <ul class="nav drp-tabs nav-fill nav-tabs" id="mydrpTab" role="tablist">
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link active" id="drp-t1" data-bs-toggle="tab"
                                     data-bs-target="#drp-tab-1" type="button" role="tab" aria-controls="drp-tab-1"
@@ -196,7 +200,7 @@
                                     <span>History</span>
                                 </a>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
                 </li>
             </ul>

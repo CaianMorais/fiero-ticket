@@ -53,10 +53,26 @@
   <!-- [ Header ] end -->
 
 
-
   <!-- [ Main Content ] start -->
   <div class="pc-container">
     <div class="pc-content">
+    @if(session('alert_success') || session('alert_error'))
+      <div class="col-md-12">
+        @if(session('alert_success'))
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <strong>Sucesso!</strong> {{ session('alert_success') }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        @endif
+            
+        @if(session('alert_error'))
+          <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <strong>Erro!</strong> {{ session('alert_error') }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        @endif
+      </div>
+    @endif
 
       <!-- [ Main Content ] start -->
       @yield('content')
@@ -118,4 +134,4 @@
 </body>
 <!-- [Body] end -->
 
-</html>y
+</html>

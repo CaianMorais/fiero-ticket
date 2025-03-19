@@ -8,24 +8,20 @@
         </div>
         <div class="navbar-content">
             <ul class="pc-navbar">
-                <li class="pc-item">
-                    <a href="../dashboard/index.html" class="pc-link">
-                        <span class="pc-micon"><i class="ti ti-dashboard"></i></span>
-                        <span class="pc-mtext">Dashboard</span>
+                <li class="pc-item {{ $home_active }}">
+                    <a href="{{ route('home') }}" class="pc-link">
+                        <span class="pc-micon"><i class="ti ti-home"></i></span>
+                        <span class="pc-mtext">Início</span>
                     </a>
                 </li>
 
-                <li class="pc-item pc-caption">
-                    <label>UI Components</label>
-                    <i class="ti ti-dashboard"></i>
-                </li>
                 <li class="pc-item">
                     <a href="../elements/bc_typography.html" class="pc-link">
-                        <span class="pc-micon"><i class="ti ti-typography"></i></span>
-                        <span class="pc-mtext">Typography</span>
+                        <span class="pc-micon"><i class="ti ti-printer"></i></span>
+                        <span class="pc-mtext">Gerar</span>
                     </a>
                 </li>
-                <li class="pc-item">
+                {{--<li class="pc-item">
                     <a href="../elements/bc_color.html" class="pc-link">
                         <span class="pc-micon"><i class="ti ti-color-swatch"></i></span>
                         <span class="pc-mtext">Color</span>
@@ -104,17 +100,8 @@
                         <span class="pc-micon"><i class="ti ti-brand-chrome"></i></span>
                         <span class="pc-mtext">Sample page</span>
                     </a>
-                </li>
+                </li>--}}
             </ul>
-            <div class="card text-center">
-                <div class="card-body">
-                    <img src="{{ asset('images/img-navbar-card.png') }}" alt="images" class="img-fluid mb-2">
-                    <h5>Upgrade To Pro</h5>
-                    <p>To get more features and components</p>
-                    <a href="https://codedthemes.com/item/berry-bootstrap-5-admin-template/" target="_blank"
-                        class="btn btn-success">Buy Now</a>
-                </div>
-            </div>
         </div>
     </div>
 </nav>

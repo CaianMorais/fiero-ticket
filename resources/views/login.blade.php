@@ -51,7 +51,7 @@
             <div class="d-flex justify-content-between align-items-end mb-4">
               <h3 class="mb-0"><b>Entrar</b></h3>
             </div>
-            <form method="POST">
+            <form method="POST" action="{{ route('auth') }}">
               @csrf
               <div class="form-group mb-3">
                 <label class="form-label">Nome de usuário</label>
