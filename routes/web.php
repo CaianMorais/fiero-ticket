@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CompetenciasController;
+use App\Http\Controllers\GerarController;
 use App\Http\Controllers\HomeController;
 
 /*
@@ -21,4 +23,9 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function(){
     Route::get('/', [HomeController::class, 'home'])->name('home');
+
+    Route::get('/gerar', [GerarController::class, 'gerar'])->name('gerar');
+    Route::post('/gerar_arquivo', [GerarController::class, 'geracao_arquivo'])->name('gerar.arquivo');
+
+    Route::get('/competencias', [CompetenciasController::class, 'getCompetencias'])->name('competencias.get');
 });

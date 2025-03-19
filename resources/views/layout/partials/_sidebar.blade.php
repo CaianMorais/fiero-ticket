@@ -8,15 +8,15 @@
         </div>
         <div class="navbar-content">
             <ul class="pc-navbar">
-                <li class="pc-item {{ $home_active }}">
+                <li class="pc-item {{ isset($home_active) ? $home_active : '' }}">
                     <a href="{{ route('home') }}" class="pc-link">
                         <span class="pc-micon"><i class="ti ti-home"></i></span>
                         <span class="pc-mtext">Início</span>
                     </a>
                 </li>
 
-                <li class="pc-item">
-                    <a href="../elements/bc_typography.html" class="pc-link">
+                <li class="pc-item {{ isset($gerar_active) ? $gerar_active : '' }}">
+                    <a href="{{ route('gerar') }}" class="pc-link">
                         <span class="pc-micon"><i class="ti ti-printer"></i></span>
                         <span class="pc-mtext">Gerar</span>
                     </a>
