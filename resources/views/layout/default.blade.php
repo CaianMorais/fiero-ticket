@@ -89,7 +89,7 @@
         </div>
         <div class="col-auto my-1">
           <ul class="list-inline footer-link mb-0">
-            <li class="list-inline-item"><a href="../index.html">Home</a></li>
+            <li class="list-inline-item"><a href="{{ asset('files/layout_ticket.pdf') }}" target="_blank">Layout</a></li>
           </ul>
         </div>
       </div>

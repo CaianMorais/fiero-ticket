@@ -7,7 +7,7 @@
             <h3>GERAR</h3>
         </div>
         <div class="card py-4">
-            <form method="POST" action="{{ route('gerar.arquivo') }}" enctype="multipart/form-data">
+            <form method="POST" action="{{ route('gerar.arquivo') }}" enctype="multipart/form-data" onsubmit="exibirLoading()">
                 @csrf
                 <div class="row">
                     <div class="col-4">
@@ -28,7 +28,8 @@
                         <input type="text" required class="form-control" name="data-beneficio" placeholder="Data da liberação do benefício. Ex.: 25042025">
                     </div>
                     <div class="d-flex justify-content-end align-items-center mt-3">
-                        <button type="submit" class="btn btn-primary"><i class="ti ti-search"></i> Gerar arquivo</button>
+                    <img id="loading" src="{{ asset('images/loading.gif') }}" style="display: none;" width="40" height="40" alt="Carregando...">
+                        <button type="submit" id="gerarBtn" class="btn btn-primary"><i class="ti ti-search"></i> Gerar arquivo</button>
                     </div>
                 </div>
             </form>
@@ -37,6 +38,11 @@
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
+        function exibirLoading() {
+            document.getElementById('gerarBtn').disabled = true; // Desabilita o botão
+            document.getElementById('loading').style.display = 'block'; // Exibe o loading
+        }
+
         $(document).ready(function() {
             $.ajax({
                 url: "{{ route('competencias.get') }}",
