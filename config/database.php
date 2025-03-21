@@ -89,6 +89,10 @@ return [
             'charset' => 'utf8',
             'prefix' => '',
             'prefix_indexes' => true,
+            'options' => [
+                PDO::ATTR_PERSISTENT => true,
+                PDO::SQLSRV_ATTR_QUERY_TIMEOUT => 5,
+            ]
         ],
         
         'ad_users' => [
