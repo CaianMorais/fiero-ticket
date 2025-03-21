@@ -91,7 +91,6 @@ return [
             'prefix_indexes' => true,
             'options' => [
                 PDO::ATTR_PERSISTENT => true,
-                PDO::SQLSRV_ATTR_QUERY_TIMEOUT => 5,
             ]
         ],
         
