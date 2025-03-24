@@ -20,6 +20,7 @@ class GerarController extends Controller
         }   
         $casa = $request->input('casa');
         $competencia = $request->input('competencia');
+        $folha = $request->input('folha');
 
         $dados = DB::connection('sqlsrv')->select("
             SELECT 
@@ -57,7 +58,7 @@ class GerarController extends Controller
                 LEFT JOIN dbo.CenCusto ON FC.FUCODEMP = dbo.CenCusto.CCCODEMP 
                 AND FC.FUCENTRCUS = dbo.CenCusto.CCCodigo
             WHERE 1=1
-                AND VA.VACodFolha = 13
+                AND VA.VACodFolha = ?
                 AND VACodEmp = ?
                 AND SUBSTRING(CONVERT(VARCHAR, va.VADtRefer), 5, 2) + SUBSTRING(CONVERT(VARCHAR, va.VADtRefer), 1, 4) = ?
                 AND VA.VACodEvent IN (15600, 15601)
@@ -70,8 +71,12 @@ class GerarController extends Controller
                 FC.FUSEXFUNC, va.VACodEmp, CCDescric,
                 SUBSTRING(CONVERT(VARCHAR, va.VADtRefer), 5, 2) + '/' + SUBSTRING(CONVERT(VARCHAR, va.VADtRefer), 1, 4)
             ORDER BY Copetencia DESC;
-        ", [$casa, $competencia]);
+        ", [$folha, $casa, $competencia]);
         //dd($dados);
+
+        if (empty($dados)) {
+            return redirect()->back()->with('alert_error', 'Nenhum registro encontrado');
+        }
 
         // INICIO MONATGEM DE REGISTRO HEADER DO ARQUIVO DO PEDIDO
 
@@ -203,7 +208,7 @@ class GerarController extends Controller
             str_pad($dado->FUCPF, 12, ' ') .
             str_pad($dado->DtNascimento, 8) . // Formato DDMMAAAA
             str_repeat(' ', 18) .
-            str_pad($dado->CASA, 26, ' ') .
+            str_pad($clientes[$casa]['nome'], 26, ' ') .
             '00101' .
             str_pad($valor, 9) .
             'F' .
@@ -269,7 +274,7 @@ class GerarController extends Controller
         PHP_EOL .
         $linhaTraillerArquivo;
 
-        $nomeArquivo = 'pedido_ticket_'.$clientes[$casa]['nome'].'_'.$competencia.'.txt';
+        $nomeArquivo = 'pedido'.$folha.'_ticket_'.$clientes[$casa]['nome'].'_'.$competencia.'.txt';
         $caminhoArquivo = storage_path('app/public/'.$nomeArquivo);
         $arquivoExistente = file_exists($caminhoArquivo);
         file_put_contents($caminhoArquivo, $conteudoCompleto);
@@ -279,6 +284,8 @@ class GerarController extends Controller
         ->with('arquivo', asset('storage/'.$nomeArquivo))
         ->with('casa', $clientes[$casa]['nome'])
         ->with('competencia', substr($competencia, 0, 2).'/'.substr($competencia, 2, 6))
-        ->with('arquivoExistente', $arquivoExistente);
+        ->with('arquivoExistente', $arquivoExistente)
+        ->with('folha', $folha)
+        ->with('totalBeneficio', number_format($totalBeneficio / 100, 2, ',', '.'));
     }
 }

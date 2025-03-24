@@ -4,13 +4,13 @@
 
     <div class="row">
         <div class="col-12">
-            <h3>GERAR</h3>
+            <h3>Gerar arquivo de pedido</h3>
         </div>
         <div class="card py-4">
             <form method="POST" action="{{ route('gerar.arquivo') }}" enctype="multipart/form-data" onsubmit="exibirLoading()">
                 @csrf
                 <div class="row">
-                    <div class="col-4">
+                    <div class="col-3">
                         <select class="form-control" name="casa" required>
                             <option value="" selected>Selecione a casa</option>
                             <option value="1">SENAI</option>
@@ -19,13 +19,20 @@
                             <option value="4">SESI</option>
                         </select>
                     </div>
-                    <div class="col-4">
+                    <div class="col-3">
                         <select class="form-control" name="competencia" id="competencia" required>
                             <option value="" selected>Selecione a competência</option>
                         </select>
                     </div>
-                    <div class="col-4">
-                        <input type="text" required class="form-control" name="data-beneficio" placeholder="Data da liberação do benefício. Ex.: 25042025">
+                    <div class="col-3">
+                        <input type="text" required class="form-control" name="data-beneficio" placeholder="Liberação do benefício. Ex.: 25042025">
+                    </div>
+                    <div class="col-3">
+                        <select class="form-control" name="folha" required>
+                            <option value="" selected>Selecione a folha</option>
+                            <option value="13">Mensal</option>
+                            <option value="27">Complementar</option>
+                        </select>
                     </div>
                     <div class="d-flex justify-content-end align-items-center mt-3">
                     <img id="loading" src="{{ asset('images/loading.gif') }}" style="display: none;" width="40" height="40" alt="Carregando...">
