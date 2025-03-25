@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Helpers\StringHelper;
+
 
 class GerarController extends Controller
 {
@@ -149,7 +151,7 @@ class GerarController extends Controller
         $bairro = str_pad('ARIGOLANDIA', 15, ' ');
         $cep5primeiros = str_pad('76801', 5);
         $uf = str_pad('RO', 2);
-        $interlocutor = strtoupper(auth()->user()->name ?? 'SISTEMA');
+        $interlocutor = strtoupper(StringHelper::removerAcentos(auth()->user()->name ?? 'SISTEMA'));
         $cep3ultimos = str_pad('186', 3);
 
         $linhaUnidadesEntrega =
