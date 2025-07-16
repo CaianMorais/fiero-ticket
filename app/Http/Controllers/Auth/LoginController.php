@@ -24,6 +24,10 @@ class LoginController extends Controller
     {
         $credentials = $request->only('username', 'password');
 
+        if (!Adldap::auth()->attempt($credentials['username'], $credentials['password'])) {
+            return back()->withErrors(['username' => 'Usuário ou senha inválidos.']);
+        }
+
         // Busca usuário no AD
         $user = Adldap::search()->users()->where('samaccountname', $credentials['username'])->first();
 

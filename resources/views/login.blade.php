@@ -51,15 +51,25 @@
             <div class="d-flex justify-content-between align-items-end mb-4">
               <h3 class="mb-0"><b>Entrar</b></h3>
             </div>
+            @if ($errors->any())
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $erro)
+                            <li>{{ $erro }}</li>
+                        @endforeach
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                </div>
+            @endif
             <form method="POST" action="{{ route('auth') }}">
               @csrf
               <div class="form-group mb-3">
                 <label class="form-label">Nome de usuário</label>
-                <input name="username" type="text" class="form-control" placeholder="Digite seu nome de usuário">
+                <input name="username" type="text" class="form-control" placeholder="Digite seu nome de usuário" required>
               </div>
               <div class="form-group mb-3">
                 <label class="form-label">Senha</label>
-                <input name="password" type="password" class="form-control" placeholder="Digite sua senha">
+                <input name="password" type="password" class="form-control" placeholder="Digite sua senha" required>
               </div>
               <div class="d-flex mt-1 justify-content-between">
                 <div class="form-check">
