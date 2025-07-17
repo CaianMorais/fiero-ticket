@@ -63,7 +63,7 @@ class GerarController extends Controller
                 AND VA.VACodFolha = ?
                 AND VACodEmp = ?
                 AND SUBSTRING(CONVERT(VARCHAR, va.VADtRefer), 5, 2) + SUBSTRING(CONVERT(VARCHAR, va.VADtRefer), 1, 4) = ?
-                AND VA.VACodEvent IN (15600, 15601)
+                AND VA.VACodEvent IN (15600, 15601, 655)
                 AND E.EVIndEvent IN ('P', 'D')
             GROUP BY 
                 va.VAMatFunc,
