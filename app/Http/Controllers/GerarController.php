@@ -26,7 +26,7 @@ class GerarController extends Controller
 
         $dados = DB::connection('sqlsrv')->select("
             SELECT 
-                va.VAMatFunc,
+                VA.VAMatFunc,
                 CAST(FC.FUNOMFUNC AS VARCHAR(30)) AS FUNOMFUNC, 
                 ISNULL(LEFT(
                     (
@@ -44,34 +44,27 @@ class GerarController extends Controller
                 LEFT(CONVERT(VARCHAR, CONVERT(BIGINT, FC.FUCPF)), 11) AS FUCPF,
                 CASE WHEN FC.FUSEXFUNC = 'F' THEN 'Feminino' ELSE 'Masculino' END AS SEXO,
                 CASE 
-                    WHEN va.VACodEmp = 1 THEN 'SENAI'
-                    WHEN va.VACodEmp = 2 THEN 'FIERO'
-                    WHEN va.VACodEmp = 3 THEN 'IEL'
-                    WHEN va.VACodEmp = 4 THEN 'SESI'
+                    WHEN VA.VACodEmp = 1 THEN 'SENAI'
+                    WHEN VA.VACodEmp = 2 THEN 'FIERO'
+                    WHEN VA.VACodEmp = 3 THEN 'IEL'
+                    WHEN VA.VACodEmp = 4 THEN 'SESI'
                     ELSE 'N/A' 
                 END AS CASA, 
-                SUM(CAST(VA.VAValEvent AS NUMERIC(7, 2))) AS VAValEvent,
-                SUBSTRING(CONVERT(VARCHAR, va.VADtRefer), 5, 2) + '/' + SUBSTRING(CONVERT(VARCHAR, va.VADtRefer), 1, 4) AS Copetencia
+                CAST(VA.VAValEvent AS NUMERIC(7, 2)) AS VAValEvent,
+                SUBSTRING(CONVERT(VARCHAR, VA.VADtRefer), 5, 2) + '/' + SUBSTRING(CONVERT(VARCHAR, VA.VADtRefer), 1, 4) AS Copetencia
             FROM 
                 ValMes AS VA
                 INNER JOIN Eventos E ON VA.VACodEvent = E.EVCodEvent
                 INNER JOIN FUNCIONA FC ON VA.VAMatFunc = FC.FUMATFUNC
-                AND VA.VACodEmp = FC.FUCODEMP
+                    AND VA.VACodEmp = FC.FUCODEMP
                 LEFT JOIN dbo.CenCusto ON FC.FUCODEMP = dbo.CenCusto.CCCODEMP 
-                AND FC.FUCENTRCUS = dbo.CenCusto.CCCodigo
-            WHERE 1=1
-                AND VA.VACodFolha = ?
-                AND VACodEmp = ?
-                AND SUBSTRING(CONVERT(VARCHAR, va.VADtRefer), 5, 2) + SUBSTRING(CONVERT(VARCHAR, va.VADtRefer), 1, 4) = ?
-                AND VA.VACodEvent IN (15600, 15601, 655)
-                AND E.EVIndEvent IN ('P', 'D')
-            GROUP BY 
-                va.VAMatFunc,
-                CAST(FC.FUNOMFUNC AS VARCHAR(30)), 
-                (SUBSTRING(CONVERT(VARCHAR, FC.FUDTNASC), 7, 2) + SUBSTRING(CONVERT(VARCHAR, FC.FUDTNASC), 5, 2) + SUBSTRING(CONVERT(VARCHAR, FC.FUDTNASC), 1, 4)),
-                LEFT(CONVERT(VARCHAR, CONVERT(BIGINT, FC.FUCPF)), 11),
-                FC.FUSEXFUNC, va.VACodEmp, CCDescric,
-                SUBSTRING(CONVERT(VARCHAR, va.VADtRefer), 5, 2) + '/' + SUBSTRING(CONVERT(VARCHAR, va.VADtRefer), 1, 4)
+                    AND FC.FUCENTRCUS = dbo.CenCusto.CCCodigo
+            WHERE 
+                VA.VACodFolha = ?
+                AND VA.VACodEmp = ?
+                AND SUBSTRING(CONVERT(VARCHAR, VA.VADtRefer), 5, 2) + SUBSTRING(CONVERT(VARCHAR, VA.VADtRefer), 1, 4) = ?
+                AND VA.VACodEvent = 10990
+                AND E.EVIndEvent = 'R'
             ORDER BY Copetencia DESC;
         ", [$folha, $casa, $competencia]);
         //dd($dados);
